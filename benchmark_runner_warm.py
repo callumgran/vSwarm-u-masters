@@ -319,7 +319,7 @@ def executeFail() -> bool:
         print("1: Function warming done")
         yield False
 
-outdir = os.path.join("results", args.function)
+outdir = os.path.join("results", args.function, "warm")
 os.makedirs(outdir, exist_ok=True)
 m5.core.setOutputDir(outdir)
 

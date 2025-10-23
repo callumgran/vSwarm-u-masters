@@ -245,7 +245,6 @@ for ((i=1; i<=n_invocations; i++)); do
   taskset -c 1 stress-ng --icache 1 --dcache 1 --tlb 1 --timeout 0.1s --metrics-brief
 done
 
-
 m5 --addr=0x10010000 exit ## 4: Stop client
 # -------------------------------------------
 
@@ -321,7 +320,7 @@ def executeFail() -> bool:
         print("1: Function warming done")
         yield False
 
-outdir = os.path.join("results", args.function)
+outdir = os.path.join("results", args.function, "cold")
 os.makedirs(outdir, exist_ok=True)
 m5.core.setOutputDir(outdir)
 
