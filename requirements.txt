@@ -1,0 +1,10 @@
+matplotlib
+numpy
+brewer2mpl
+pydot
+objectpath
+seaborn
+uploadserver
+niet
+tqdm
+requests

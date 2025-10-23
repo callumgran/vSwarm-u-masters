@@ -1,4 +1,16 @@
 /*
+ * Copyright (c) 2010-2013, 2016-2017 ARM Limited
+ * All rights reserved
+ *
+ * The license below extends only to copyright in the software and shall
+ * not be construed as granting a license to any other intellectual
+ * property including but not limited to intellectual property relating
+ * to a hardware implementation of the functionality of the software
+ * licensed hereunder.  You may use the software subject to the license
+ * terms below provided that you ensure that this notice is replicated
+ * unmodified and in its entirety in all distributions of the software,
+ * modified or unmodified, in source code or in binary form.
+ *
  * Copyright (c) 2003-2006 The Regents of The University of Michigan
  * All rights reserved.
  *
@@ -29,18 +41,14 @@
 ; #include <gem5/asm/generic/m5ops.h>
 #include "m5ops_generic.h"
 
-.macro m5op_func, name, func
+.macro	m5op_func, name, func
         .globl \name
-        .func \name
-\name:
-        .byte 0x0F, 0x04
-        .word \func
+        \name:
+        .long 0xff000110 | (\func << 16)
         ret
-        .endfunc
 .endm
 
 .text
-
 #define M5OP(name, func) m5op_func name, func;
         M5OP_FOREACH
 #undef M5OP

@@ -1,0 +1,12 @@
+qemu-system-aarch64 \
+	-nographic \
+	-M virt \
+	-machine gic-version=max \
+	-cpu host -enable-kvm \
+	-smp 2 -m 4G \
+	-device e1000,netdev=net0 \
+	-netdev type=user,id=net0,hostfwd=tcp:127.0.0.1:8082-:22  \
+	-drive file=wkdir/disk.img,format=raw \
+	-drive file=wkdir/flash0.img,format=raw,if=pflash -drive file=wkdir/flash1.img,format=raw,if=pflash \
+	-kernel wkdir/kernel \
+	-append 'console=ttyAMA0 earlyprintk=ttyAMA0 lpj=7999923 root=/dev/vda2'

@@ -48,7 +48,7 @@ CPU 	?= host -enable-kvm
 ## Required resources
 KERNEL 		?= $(RESOURCES)/kernel
 CLIENT 		?= $(RESOURCES)/client
-DISK		?= $(RESOURCES)/disk-image.qcow2
+DISK		?= $(RESOURCES)/disk.img
 GEM5		?= $(RESOURCES)/gem5/build/ARM/gem5.opt
 
 
@@ -87,7 +87,7 @@ $(WK_CLIENT): $(CLIENT)
 
 # Create the disk image from the base image
 $(WK_DISK): $(DISK)
-	qemu-img convert $< $@
+	cp $< $@
 
 ## Generate the scripts from templates -------
 # Templates
